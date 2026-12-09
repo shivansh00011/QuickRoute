@@ -259,15 +259,3 @@ QuickRoute stores shortcuts and settings in `chrome.storage.local` on your compu
 No host permissions, browsing-history permission, cookies access, telemetry, analytics, external favicon requests, content scripts or remote executable code. The extension uses Chrome’s Tabs API for navigation without requesting the broad `tabs` permission. Local monogram icons avoid contacting a favicon service.
 
 QuickRoute does not change your search provider or new tab page, observe normal searches, or intercept search requests. Opening a saved route naturally contacts the destination website.
-
-## Limitations and verification
-
-- **Native address-bar activation requires `qr` first.** Chrome does not provide unrestricted dynamic address-bar keyword registration.
-- Direct `@keyword` search interception is excluded from this build due to Chrome API restrictions and search-modification policy concerns. The reserved `directNavigationEnabled` schema setting is always false.
-- No custom New Tab page, cloud sync, mobile browser support, account system or automatic updater is included.
-- Only HTTP(S) destinations are supported. Chrome local-storage/API limits still apply.
-- This is an unpacked extension, not a Chrome Web Store publication or claim of Store approval.
-
-The strict TypeScript check, **64 unit tests**, production build and built-asset checks passed during development. The project owner also reported that the unpacked extension worked in Chrome. A complete automated Chrome integration test or full manual browser checklist has not been performed; do not interpret the unit results as browser-wide certification.
-
-See [verification details](docs/VERIFICATION.md) and the [manual browser checklist](docs/BROWSER-TESTING.md).
