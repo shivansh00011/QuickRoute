@@ -1,0 +1,273 @@
+# QuickRoute
+
+**Turn your frequently visited pages into short commands.**
+
+QuickRoute is a lightweight, local-first Chrome extension. Save a destination as `@work`, then use Chrome’s address bar to open it:
+
+```text
+qr → Space (or Tab) → work → Enter
+```
+
+No account, backend, subscription, telemetry or setup beyond installing the extension and adding your shortcuts.
+
+> **Address-bar activation:** type `qr`, then press Space or Tab before entering your shortcut. Typing just `@work` in the normal address bar does not activate QuickRoute.
+
+## Contents
+
+- [Install without developer tools](#install-without-developer-tools)
+- [Create and use your first shortcut](#create-and-use-your-first-shortcut)
+- [Features](#features)
+- [Settings and backups](#settings-and-backups)
+- [Update or uninstall](#update-or-uninstall)
+- [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
+- [Project structure](#project-structure)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Limitations and verification](#limitations-and-verification)
+
+## Install without developer tools
+
+The repository includes a production build in **`dist/`**. You do **not** need Node.js, npm or a terminal to install that build.
+
+### 1. Download and extract
+
+1. Open [this repository on GitHub](https://github.com/shivansh00011/QuickRoute).
+2. Click the green **Code** button, then **Download ZIP**. You can also use [this direct ZIP download](https://github.com/shivansh00011/QuickRoute/archive/refs/heads/main.zip).
+3. Extract the downloaded ZIP. On macOS, double-click it. On Windows, right-click it and choose **Extract All**.
+4. Move the extracted folder somewhere you will keep it, such as Documents or Desktop. Chrome loads the extension from that folder, so keep it in place after installation.
+
+The extracted folder should contain:
+
+```text
+QuickRoute-main/
+├── README.md
+├── src/
+└── dist/                 ← Select THIS folder in Chrome
+    ├── manifest.json
+    ├── background.js
+    ├── popup.html
+    ├── options.html
+    ├── icons/
+    └── assets/
+```
+
+### 2. Load it into Chrome
+
+1. Open **Google Chrome**.
+2. Enter `chrome://extensions` in the address bar and press Enter.
+3. Turn on **Developer mode** in the upper-right corner.
+4. Click **Load unpacked**.
+5. Open the extracted `QuickRoute-main` folder and select its **`dist` subfolder**.
+6. Confirm that **QuickRoute** appears in the extensions list and is enabled.
+
+> **Important:** select `QuickRoute-main/dist`, not `QuickRoute-main`, `src`, `public` or the ZIP file. Selecting the project’s outer folder causes **“Manifest file is missing or unreadable.”** The complete installable extension is in `dist`.
+
+### 3. Pin it for easy access
+
+Click Chrome’s **Extensions** puzzle-piece button next to the address bar, find **QuickRoute**, then click its pin icon. Click the QuickRoute icon to manage your shortcuts.
+
+This is a manual, unpacked installation. There is currently no Chrome Web Store listing or automatic update mechanism.
+
+## Create and use your first shortcut
+
+### Create a route
+
+1. Click the QuickRoute toolbar icon.
+2. Click **+ Add**.
+3. Enter a descriptive **Name**, such as `Project dashboard`.
+4. Enter a **Keyword**, such as `@work`.
+5. Enter the full **Destination URL**, such as `https://example.com/dashboard`.
+6. Choose whether to **Open in a new tab** and leave **Enabled** checked.
+7. Click **Save shortcut**.
+
+Choose your own destinations; QuickRoute does not insert personal accounts or preset routes.
+
+### Open a route
+
+1. Focus Chrome’s address bar with **Cmd+L** on macOS or **Ctrl+L** on Windows/Linux.
+2. Type **`qr`**.
+3. Press **Space** or **Tab** to activate QuickRoute.
+4. Type **`work`** or **`@work`**.
+5. Press **Enter**.
+
+QuickRoute opens the saved destination. Matching suggestions appear while you type in `qr` mode. An unknown command opens QuickRoute settings so you can review your saved routes.
+
+### Save the page you are already viewing
+
+Open a regular HTTP(S) webpage, click the QuickRoute icon, then click **Save current page**. The form uses that tab’s title and URL. Choose a keyword and save.
+
+### Keyword rules
+
+Keywords start with `@`, followed by one or more letters, numbers, underscores or hyphens.
+
+| Valid | Invalid |
+| --- | --- |
+| `@work` | `@` |
+| `@my-repo` | `@my repo` |
+| `@project_1` | `work` when saving a shortcut |
+| `@123` | an empty keyword |
+
+Matching ignores leading/trailing whitespace and is case-insensitive by default. `@work` and `@WORK` are the same command unless you turn on case sensitivity. The entire command must match: `@work tutorials` and `hello @work` do not resolve to `@work`.
+
+## Features
+
+- Create, edit and delete shortcuts, with deletion confirmation.
+- Search routes by name, keyword or destination URL.
+- Enable or disable individual routes without deleting them.
+- Pause routing globally using the header’s **Routing** checkbox.
+- Save the current webpage with its title and URL prefilled.
+- Choose current-tab or new-foreground-tab navigation per shortcut.
+- Respect Chrome’s explicit foreground/background tab-opening disposition.
+- Receive address-bar suggestions after activating `qr` mode.
+- Export/import a local JSON backup with explicit duplicate handling.
+- Choose light, dark or system appearance.
+- Apply saved changes immediately without manually reloading the extension.
+
+## Settings and backups
+
+Open the popup and click the **settings gear**.
+
+### Preferences
+
+- **Routing:** pause shortcut resolution globally while preserving saved data.
+- **Case-sensitive keywords:** treat `@work` and `@WORK` as different commands. Turning this off fails if existing shortcuts would become duplicates; resolve those duplicates first.
+- **Appearance:** choose System, Light or Dark.
+- **Navigation:** edit an individual shortcut to choose whether it opens in a new tab. Explicit Chrome tab-opening commands take priority.
+
+### Export a backup
+
+Click **Export JSON** in settings. The downloaded file contains your shortcuts and settings. All data is local by default; there is no account-based sync between devices.
+
+### Import a backup
+
+1. Click **Import JSON** and select a QuickRoute backup.
+2. Review the number of shortcuts.
+3. Choose **Skip duplicates**, **Replace duplicates** or **Cancel**.
+
+Imports validate the entire file before saving. Duplicate handling follows the imported case-sensitivity setting. Imported settings also apply. Invalid URLs, malformed data, unsupported schema versions and incompatible keyword collisions produce an error without partially saving the import. Files must be smaller than 10 MB.
+
+Backups can contain private destination URLs. Store and share them with care.
+
+## Update or uninstall
+
+### Update a manual installation
+
+1. Export your JSON backup before updating.
+2. Download and extract the latest repository ZIP, or pull the latest source and rebuild.
+3. Replace the contents of the **existing installed `dist` folder** with the new build, keeping its location unchanged.
+4. Open `chrome://extensions` and click QuickRoute’s **Reload** button.
+5. Check your routes. Import your backup if needed.
+
+An unpacked extension uses its local installation path. Loading a separate copy from a new location may create a different extension instance with separate local storage. Keep the original path when updating.
+
+### Uninstall
+
+Open `chrome://extensions`, find QuickRoute, and click **Remove**. Export a backup first if you want to keep your routes; removing the extension removes its extension-local data.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| **“Manifest file is missing or unreadable”** | Extract the ZIP first, then select **`QuickRoute-main/dist`** in Load unpacked. The outer project folder is not installable. If building from source, run `npm run build` first. |
+| **`@work` becomes a web search** | Activate QuickRoute by typing `qr` and pressing Space or Tab, then type `work` and press Enter. Bare `@keyword` activation is not supported. |
+| **Unknown command opens settings** | Check that the shortcut exists, its keyword matches, its Enabled checkbox is on, and global Routing is on. Check case sensitivity too. |
+| **A route opens in the wrong kind of tab** | Edit its “Open in a new tab” preference. Chrome’s explicit foreground/background tab-opening commands take priority. |
+| **Save current page shows an error** | Open the popup from a regular `http://` or `https://` webpage. Restricted Chrome pages and unsupported protocols cannot be saved. |
+| **Duplicate keyword error** | Choose a different keyword, or edit the existing route. Matching is case-insensitive by default. |
+| **Destination rejected** | Enter a full HTTP(S) URL, including `https://`. `javascript:`, `data:`, `file:`, other protocols and URLs with embedded credentials are rejected. |
+| **Source changes do not appear** | Rebuild with `npm run build`, then click Reload at `chrome://extensions`. Stored shortcut edits do not need a rebuild. |
+| **No shortcuts after loading another folder** | You may have installed a separate unpacked copy. Return to the original extension instance or import your JSON backup. |
+| **`!` badge on the icon** | A background operation failed. Check the route and extension errors at `chrome://extensions`; a subsequent saved change clears the badge. |
+| **npm reports an unsupported Node version** | Use Node.js 22.12+; with nvm installed, run `nvm install` and `nvm use` in the project. |
+
+If you hit an issue, [open a GitHub issue](https://github.com/shivansh00011/QuickRoute/issues) with your Chrome version, operating system, steps to reproduce, and error text. Remove private URLs or account details before sharing screenshots or backups.
+
+## Build from source
+
+### Requirements
+
+- Node.js **22.12 or newer**. Development verification used **24.14.1**, pinned in `.nvmrc`.
+- npm.
+- Google Chrome with unpacked-extension loading available. Managed work/school browser policies may restrict this.
+
+### Clone and build
+
+```sh
+git clone https://github.com/shivansh00011/QuickRoute.git
+cd QuickRoute
+
+# Optional, if you use nvm:
+nvm install
+nvm use
+
+npm ci
+npm run build
+```
+
+Then open `chrome://extensions`, enable Developer mode, click Load unpacked and choose the cloned project’s **`dist`** folder.
+
+### Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the dependencies pinned in `package-lock.json`. |
+| `npm run dev` | Continuously rebuild the extension into `dist` as source files change. |
+| `npm run typecheck` | Check strict TypeScript types. |
+| `npm test` | Run the Vitest unit suite. |
+| `npm run build` | Run type checking and generate a production build. |
+| `npm run preview` | Start Vite’s UI development server. Functional Chrome API behavior still requires loading the extension in Chrome. |
+
+Reload the unpacked extension after source/build changes. No reload is needed after saving shortcut or preference changes.
+
+The repository tracks `dist` so non-developers can install directly from a ZIP. After changing source, rebuild and commit the updated `dist` alongside the source changes.
+
+## Project structure
+
+```text
+src/
+├── background.ts     # MV3 worker, browser listeners and mutation messages
+├── main.tsx          # Shared React popup/options interface
+├── models.ts         # Shortcut/settings types and schema defaults
+├── navigation.ts     # Safe destination handling and tab disposition
+├── omnibox.ts        # Suggestions and entered commands
+├── resolver.ts       # Pure exact-command matching and suggestion escaping
+├── storage.ts        # Central local persistence and serialized mutations
+├── validation.ts     # Keyword/URL checks and import validation
+└── style.css         # Tailwind and compact light/dark UI styles
+public/
+├── manifest.json     # Manifest V3 configuration
+└── icons/            # Local extension icons
+popup.html            # Popup entry point
+options.html          # Settings entry point
+tests/                # Vitest unit tests
+docs/                 # Routing decision, verification and browser checklist
+dist/                 # Production build — load this folder in Chrome
+```
+
+Built with **Manifest V3, React, TypeScript, Vite, Tailwind CSS and Vitest**. See [ARCHITECTURE.md](ARCHITECTURE.md) for the module design and [the routing decision](docs/ADR-001-routing.md) for API/policy research.
+
+## Privacy and permissions
+
+QuickRoute stores shortcuts and settings in `chrome.storage.local` on your computer.
+
+| Permission/declaration | Why it exists |
+| --- | --- |
+| `storage` | Persist local shortcuts and settings. |
+| `activeTab` | Read the current page’s title and URL after you invoke the extension, for Save current page. |
+| `omnibox.keyword: "qr"` | Activate QuickRoute’s address-bar commands. This is a manifest declaration, not a host permission. |
+
+No host permissions, browsing-history permission, cookies access, telemetry, analytics, external favicon requests, content scripts or remote executable code. The extension uses Chrome’s Tabs API for navigation without requesting the broad `tabs` permission. Local monogram icons avoid contacting a favicon service.
+
+QuickRoute does not change your search provider or new tab page, observe normal searches, or intercept search requests. Opening a saved route naturally contacts the destination website.
+
+## Limitations and verification
+
+- **Native address-bar activation requires `qr` first.** Chrome does not provide unrestricted dynamic address-bar keyword registration.
+- Direct `@keyword` search interception is excluded from this build due to Chrome API restrictions and search-modification policy concerns. The reserved `directNavigationEnabled` schema setting is always false.
+- No custom New Tab page, cloud sync, mobile browser support, account system or automatic updater is included.
+- Only HTTP(S) destinations are supported. Chrome local-storage/API limits still apply.
+- This is an unpacked extension, not a Chrome Web Store publication or claim of Store approval.
+
+The strict TypeScript check, **64 unit tests**, production build and built-asset checks passed during development. The project owner also reported that the unpacked extension worked in Chrome. A complete automated Chrome integration test or full manual browser checklist has not been performed; do not interpret the unit results as browser-wide certification.
+
+See [verification details](docs/VERIFICATION.md) and the [manual browser checklist](docs/BROWSER-TESTING.md).
