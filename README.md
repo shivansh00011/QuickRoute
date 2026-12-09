@@ -1,5 +1,8 @@
 # QuickRoute
 
+<img width="1774" height="887" alt="QuickRoute Keyword Navigation Banner" src="https://github.com/user-attachments/assets/5dae17fa-b3ad-4f09-93d9-46a2aca4760a" />
+
+
 **Turn your frequently visited pages into short commands.**
 
 QuickRoute is a lightweight, local-first Chrome extension. Save a destination as `@work`, then use Chrome’s address bar to open it:
