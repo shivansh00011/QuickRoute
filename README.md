@@ -27,7 +27,7 @@ No account, backend, subscription, telemetry or setup beyond installing the exte
 - [Build from source](#build-from-source)
 - [Project structure](#project-structure)
 - [Privacy and permissions](#privacy-and-permissions)
-- [Limitations and verification](#limitations-and-verification)
+
 
 ## How is QuickRoute different from bookmarks?
 
