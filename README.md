@@ -17,6 +17,7 @@ No account, backend, subscription, telemetry or setup beyond installing the exte
 
 ## Contents
 
+- [How is QuickRoute different from bookmarks?](#how-is-quickroute-different-from-bookmarks)
 - [Install without developer tools](#install-without-developer-tools)
 - [Create and use your first shortcut](#create-and-use-your-first-shortcut)
 - [Features](#features)
@@ -27,6 +28,44 @@ No account, backend, subscription, telemetry or setup beyond installing the exte
 - [Project structure](#project-structure)
 - [Privacy and permissions](#privacy-and-permissions)
 - [Limitations and verification](#limitations-and-verification)
+
+## How is QuickRoute different from bookmarks?
+
+**Both save links. QuickRoute adds a small command system for the pages you open repeatedly.** Its main benefit is choosing a memorable keyword and using it to open a specific destination.
+
+For example, save your project dashboard as `@work`:
+
+```text
+qr → Space (or Tab) → work → Enter
+```
+
+You choose what `work` means, even if the page has a long title or URL. You can change its destination later and keep the same command.
+
+### The practical differences
+
+| Everyday task | Browser bookmarks | QuickRoute |
+| --- | --- | --- |
+| Save a page for later | Built-in bookmarks save links and organize them in folders. | Saves a name, destination and custom keyword as a route. |
+| Return to a daily destination | Click a bookmark or find it through bookmark/address-bar search. Some browsers also support bookmark keywords. | Activate `qr`, enter your assigned keyword and press Enter to resolve that exact enabled route. |
+| Keep frequent destinations separate | Organize them in a bookmarks folder or on the bookmarks bar. | Maintain a dedicated set of commands alongside your existing bookmarks. |
+| Temporarily stop using a shortcut | Bookmark controls vary by browser; the saved link can remain in a folder. | Disable one route or pause all routing without deleting the saved routes. |
+| Choose how a link opens | Use the browser's click, modifier-key or menu controls. | Save a current-tab/new-tab preference per route; explicit browser tab-opening commands take priority. |
+| Move or back up saved links | Browsers provide their own bookmark import/export and, where configured, account sync. | Export/import routes and settings as JSON, with duplicate handling. There is no automatic cloud sync. |
+| Get started | Already included in the browser. | Requires an extension and an initial keyword for each route. |
+
+### Where QuickRoute helps
+
+Use it for a small set of destinations you visit throughout the day: `@work` for a dashboard, `@repo` for a repository, or `@docs` for documentation. Each keyword maps to one saved HTTP(S) URL. The value is a repeatable typing habit and a dedicated place to manage those commands.
+
+Keep using bookmarks for articles to read later, large collections, folder browsing, and built-in browser sync. The two can coexist: bookmarking a page does not create a QuickRoute route, and QuickRoute does not import or modify your browser bookmarks.
+
+### An honest limit
+
+Keyboard access to saved links is not a new invention. [Chrome can search bookmarks from the address bar](https://support.google.com/chrome/answer/188842?hl=en), and [Firefox already supports bookmark keywords](https://support.mozilla.org/en-US/kb/bookmarks-firefox). If those features already fit your workflow, QuickRoute may add little.
+
+QuickRoute's distinction is combining named commands, route toggles, per-route tab preferences and JSON backups in one focused interface. It is a convenience tool for repeated navigation, not a claim that bookmarks cannot do keyboard navigation or that an extension is always faster.
+
+> **Remember:** `qr` + Space or Tab is required. A bare `@work` in the normal address bar does not activate QuickRoute.
 
 ## Install without developer tools
 
