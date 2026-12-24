@@ -1,28 +1,32 @@
 {
   "name": "quickroute",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",
     "preview": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:firefox": "tsc --noEmit && vite build --mode firefox && node scripts/firefox-manifest.mjs",
+    "build:all": "npm run build && npm run build:firefox"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "latest",
+    "@testing-library/react": "16.3.3",
     "@types/chrome": "latest",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "jsdom": "29.1.1",
+    "tailwindcss": "latest",
     "typescript": "latest",
     "vite": "latest",
-    "vitest": "latest",
-    "tailwindcss": "latest",
-    "@tailwindcss/vite": "latest"
+    "vitest": "latest"
   },
   "engines": {
     "node": ">=22.12.0"

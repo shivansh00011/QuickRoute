@@ -1,0 +1,20 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+import {emptyState,type Shortcut} from '../src/models';
+import {navigate} from '../src/navigation';
+import {parseState,validateShortcut} from '../src/validation';
+import {previewTabs} from '../src/bulk';
+const group=(patch:Partial<Shortcut>={}):Shortcut=>({id:'group',name:'Work',keyword:'@work',url:'https://one.example/',urls:['https://one.example/','https://two.example/'],groupName:'Work',enabled:true,openInNewTab:true,createdAt:1,updatedAt:1,...patch});
+describe('one keyword for multiple group pages',()=>{
+ let tabs:any[];
+ beforeEach(()=>{tabs=[{id:1,url:'https://origin.example/',windowId:1,incognito:false,active:true,groupId:-1}];vi.stubGlobal('chrome',{
+  tabs:{query:vi.fn(async(q)=>q.active?tabs.filter(t=>t.active):tabs),get:vi.fn(async(id)=>tabs.find(t=>t.id===id)),create:vi.fn(async(props)=>{const t={...props,id:tabs.length+1,incognito:false};tabs.push(t);return t;}),update:vi.fn(async()=>({})),group:vi.fn(async()=>7)},tabGroups:{query:vi.fn(async()=>[]),update:vi.fn(async()=>({}))},windows:{update:vi.fn(async()=>({}))}
+ });});
+ it('opens each missing page and puts all of them in one named group',async()=>{await navigate(group(),'currentTab',1);expect(chrome.tabs.create).toHaveBeenCalledTimes(2);expect(chrome.tabs.create).toHaveBeenNthCalledWith(1,{url:'https://one.example/',active:false,windowId:1});expect(chrome.tabs.group).toHaveBeenCalledExactlyOnceWith({tabIds:[2,3],createProperties:{windowId:1}});expect(chrome.tabGroups.update).toHaveBeenCalledWith(7,{title:'Work',collapsed:false});expect(chrome.tabs.update).toHaveBeenCalledWith(2,{active:true});});
+ it('reuses local pages and opens only the missing ones',async()=>{tabs.push({id:20,windowId:1,url:'https://one.example/',incognito:false,pinned:true});await navigate(group(),'currentTab',1);expect(chrome.tabs.create).toHaveBeenCalledTimes(1);expect(chrome.tabs.update).toHaveBeenCalledWith(20,{pinned:false});expect(chrome.tabs.group).toHaveBeenCalledWith({tabIds:[20,3],createProperties:{windowId:1}});});
+ it('keeps a collection together rather than scattering it across windows',async()=>{tabs.push({id:20,windowId:2,url:'https://one.example/',incognito:false});await navigate(group(),'currentTab',1);expect(chrome.tabs.create).toHaveBeenCalledTimes(2);expect(chrome.tabs.group).toHaveBeenCalledWith({tabIds:[3,4],createProperties:{windowId:1}});});
+ it('reuses a named group in the origin window',async()=>{(chrome.tabGroups.query as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([{id:9,title:'Work',windowId:1}]);await navigate(group(),'currentTab',1);expect(chrome.tabs.group).toHaveBeenCalledWith({tabIds:[2,3],groupId:9});});
+ it('deduplicates selected URLs and keeps focus on background activation',async()=>{await navigate(group({urls:['https://one.example/','https://one.example/']}),'newBackgroundTab',1);expect(chrome.tabs.create).toHaveBeenCalledTimes(1);expect(chrome.tabs.update).not.toHaveBeenCalled();expect(chrome.windows.update).not.toHaveBeenCalled();expect(chrome.tabGroups.update).toHaveBeenCalledWith(7,{title:'Work'});});
+ it('validates every URL before any page opens',async()=>{await expect(navigate(group({urls:['https://one.example/','javascript:alert(1)']}),'currentTab',1)).rejects.toThrow();expect(chrome.tabs.create).not.toHaveBeenCalled();});
+ it('roundtrips collection backups and rejects malformed group data',()=>{const s={...emptyState(),shortcuts:[group()]};expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s);for(const patch of [{urls:[]},{urls:['javascript:1']},{urls:'bad'},{groupName:''},{pinned:true},{url:'https://different.example/'}])expect(()=>validateShortcut(group(patch as any),[])).toThrow();});
+ it('includes already-saved pages for group selection without creating duplicate rows',()=>{const s={...emptyState(),shortcuts:[group({urls:undefined})]};const p=previewTabs([{id:1,url:'https://one.example/',title:'One',highlighted:true},{id:2,url:'https://one.example/'}] as chrome.tabs.Tab[],s,true);expect(p.rows).toHaveLength(1);expect(p.rows[0].alreadySaved).toBe(true);expect(p.duplicates).toBe(1);});
+});

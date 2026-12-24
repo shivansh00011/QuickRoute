@@ -1,0 +1,11 @@
+QuickRoute 1.1.0
+
+- Switch to an already-open destination instead of opening a duplicate (optional per shortcut).
+- Create shortcuts in bulk from selected open tabs, with suggested editable keywords.
+- Open destinations as pinned tabs or in named tab groups.
+- Save selected pages as a group with one keyword to open the whole collection.
+- Add an existing shortcut to a saved group while keeping its own keyword. Choose from a dropdown of saved groups and named browser groups.
+- Preserve tab/group preferences and collection URLs in JSON backups.
+- Fix keyword input pattern errors in modern Chrome/Edge Unicode v-mode validation.
+
+New permissions: tabs reads open tab titles/URLs for user-invoked reuse and bulk creation; tabGroups reads/manages the user-chosen groups. No telemetry, developer upload, cloud sync, host permissions or remote executable code.

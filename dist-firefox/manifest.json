@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "QuickRoute",
+  "version": "1.1.0",
+  "description": "Local keyword shortcuts. Type qr, Space, then your shortcut.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "tabGroups"
+  ],
+  "omnibox": {
+    "keyword": "qr"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QuickRoute"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quickroute@shivansh00011",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

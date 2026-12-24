@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "QuickRoute",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local keyword shortcuts. Type qr, Space, then your shortcut.",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "tabs",
+    "tabGroups"
   ],
   "omnibox": {
     "keyword": "qr"

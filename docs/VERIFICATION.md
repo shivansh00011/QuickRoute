@@ -1,15 +1,15 @@
-# Verification report
+# Version 1.1.0 verification
 
-Date: 2026-12-09
+Environment: Node.js 24.14.1, npm 11.11.0. Dependencies are pinned in package-lock.json.
 
-Environment: Node.js 24.14.1, npm 11.11.0.
+- Strict TypeScript type checking: passed.
+- Vitest: 126 tests passed (matching/imports/storage, tab behavior, collections, real background message handling with mocked browser/storage APIs, and React/jsdom UI flows).
+- Chromium and Firefox production builds: passed.
+- Manifest identity, entry points, icons, linked assets, ZIP integrity and Firefox browser namespace: checked.
+- Production Gecko ID: quickroute@shivansh00011, desktop Firefox 142+. Chromium minimum: 116.
+- Permissions: storage, activeTab, tabs and tabGroups. No host permissions, history API, search/new-tab overrides, telemetry or remote executable code.
+- Keyword HTML patterns compile under Unicode v mode in both editors; hyphen/underscore keywords remain supported.
+- Firefox server validation: 0 errors, 2 generic React DOM innerHTML warnings. Application code does not use dangerouslySetInnerHTML or assign untrusted content to innerHTML.
+- Browser APIs are mocked in automated tests. A complete installed-browser regression run is not claimed. See BROWSER-TESTING.md.
 
-- TypeScript strict type checking: passed.
-- Vitest: 64 tests passed.
-- Vite production build: passed.
-- Built manifest, popup/options entry points, icons and linked local assets: checked.
-- Permission boundary: storage and activeTab only; no host permissions, search override or new-tab override.
-- npm dependency audit during install: 0 vulnerabilities reported.
-- Project owner reported successful installation and use in Chrome after selecting dist. Full actual Chrome Load Unpacked integration checklist: not performed by the development agent. Native omnibox key events, popup sizing, activeTab behavior and persistence across browser restarts remain manual verification tasks.
-
-See BROWSER-TESTING.md. This report does not represent Chrome Web Store review or approval.
+Version 1.1.0 was submitted to both existing listings. At submission, Edge showed In review; Firefox showed Approved and Listed Version 1.1.0, with readable source attached. These are submission-time observations rather than a live status tracker.
