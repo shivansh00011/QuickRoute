@@ -1,0 +1,32 @@
+QuickRoute Privacy Policy — version 1.1.0
+
+QuickRoute for Microsoft Edge and Firefox lets you save local keyword shortcuts and groups of destination URLs.
+
+Stored data
+Shortcut names, keywords, destination URLs, saved group page lists, enabled states, tab-opening and grouping preferences, IDs, timestamps and settings stay in local extension storage. QuickRoute does not upload this information to the developer, provide cloud sync, sell it, or share it with advertisers.
+
+Open tabs and groups
+When you invoke a route, QuickRoute reads open tab URLs and tab/window/group information to find an exact existing destination and, if configured, focus it, pin it, or arrange it into a named group. A group shortcut opens missing saved pages and collects local matches in the originating window. When you open Add open tabs, QuickRoute reads the current window's HTTP(S) tab titles and URLs so you can select pages and create individual or group shortcuts. When you open or refresh the group selector, it reads the named groups in the current window. These operations run in response to your use of the extension. QuickRoute does not maintain or upload a browsing-history log, monitor normal searches, read page content, or request the browsing-history permission.
+
+Current page
+Save current page reads the active page's title and URL to prefill a shortcut. Saving requires your choice. Only HTTP(S) URLs without embedded credentials are supported.
+
+Address bar
+After you activate qr using Space or Tab, QuickRoute receives the command text to show local suggestions and open a saved route or collection. It does not save a command/search history. Your normal searches and search provider are unaffected.
+
+Network activity
+There is no telemetry, analytics, advertising SDK, remote executable code or developer-operated server. Opening a saved destination causes normal browser requests to that website, whose own privacy policy applies. Multiple saved pages opened through a group each contact their respective destination normally.
+
+Backups and removal
+Export creates a JSON file with routes, group page lists and settings on your device. Import reads the file you explicitly select. You control backup storage and sharing. You may edit/delete routes and groups; uninstalling removes extension-local data through the browser's normal behavior. Exported files remain until you delete them separately. Group collections are URL snapshots; changing an individual shortcut does not silently remove a page from a saved collection.
+
+Permissions
+storage: persist routes and settings locally.
+activeTab: read the user-invoked current page for Save current page.
+tabs: inspect open tab titles/URLs for exact destination reuse and user-invoked bulk creation.
+tabGroups: list, create and update user-chosen named tab groups.
+No host permissions, cookies access or browsing-history API permission are requested. Pinning/grouping features may rearrange the tabs you explicitly select or route to.
+
+Contact
+https://github.com/shivansh00011/QuickRoute/issues
+Do not include private URLs or backups in a public issue.

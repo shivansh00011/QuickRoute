@@ -1,0 +1,12 @@
+QuickRoute 1.1.0 production source
+
+Environment: Node.js 24.14.1, npm 11.11.0. macOS/Linux/Windows with Node/npm installed from https://nodejs.org/. Use the source root containing package.json.
+
+1. npm ci
+2. npm test
+3. npm run build:all
+
+Chromium output: dist/ (Edge Manifest V3 service worker).
+Firefox output: dist-firefox/ (module background event page, production Gecko ID quickroute@shivansh00011, minimum Firefox 142).
+
+The production Firefox build defines the chrome identifier as browser for Promise APIs. Tailwind source discovery is restricted to src/. Dependencies are pinned by package-lock.json. No secrets/private dependencies or network services are required after installing the build dependencies. Tests use mocked browser APIs and jsdom for UI flows.

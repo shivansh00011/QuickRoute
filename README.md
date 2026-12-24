@@ -1,11 +1,13 @@
 # QuickRoute
 
+> **Version 1.1.0:** open-tab reuse, bulk shortcut creation, pinned tabs, named groups, one-keyword group collections and group membership. See CHANGELOG.txt and BUILD-INSTRUCTIONS.txt.
+
 <img width="1774" height="887" alt="QuickRoute Keyword Navigation Banner" src="https://github.com/user-attachments/assets/5dae17fa-b3ad-4f09-93d9-46a2aca4760a" />
 
 
 **Turn your frequently visited pages into short commands.**
 
-QuickRoute is a lightweight, local-first Chrome extension. Save a destination as `@work`, then use Chrome’s address bar to open it:
+QuickRoute is a browser extension for local keyword shortcuts and saved groups of pages. It supports Microsoft Edge, Firefox and manual Chromium installs. Save a destination as `@work`, then use Chrome’s address bar to open it:
 
 ```text
 qr → Space (or Tab) → work → Enter
@@ -18,9 +20,11 @@ No account, backend, subscription, telemetry or setup beyond installing the exte
 ## Contents
 
 - [How is QuickRoute different from bookmarks?](#how-is-quickroute-different-from-bookmarks)
+- [Install from a browser store](#install-from-a-browser-store)
 - [Install without developer tools](#install-without-developer-tools)
 - [Create and use your first shortcut](#create-and-use-your-first-shortcut)
 - [Features](#features)
+- [Tabs and group shortcuts](#tabs-and-group-shortcuts)
 - [Settings and backups](#settings-and-backups)
 - [Update or uninstall](#update-or-uninstall)
 - [Troubleshooting](#troubleshooting)
@@ -55,7 +59,7 @@ You choose what `work` means, even if the page has a long title or URL. You can 
 
 ### Where QuickRoute helps
 
-Use it for a small set of destinations you visit throughout the day: `@work` for a dashboard, `@repo` for a repository, or `@docs` for documentation. Each keyword maps to one saved HTTP(S) URL. The value is a repeatable typing habit and a dedicated place to manage those commands.
+Use it for a small set of destinations you visit throughout the day: `@work` for a dashboard, `@repo` for a repository, or `@docs` for documentation. An individual keyword maps to one saved HTTP(S) URL; a group keyword opens a saved collection of pages together. The value is a repeatable typing habit and a dedicated place to manage those commands.
 
 Keep using bookmarks for articles to read later, large collections, folder browsing, and built-in browser sync. The two can coexist: bookmarking a page does not create a QuickRoute route, and QuickRoute does not import or modify your browser bookmarks.
 
@@ -63,9 +67,20 @@ Keep using bookmarks for articles to read later, large collections, folder brows
 
 Keyboard access to saved links is not a new invention. [Chrome can search bookmarks from the address bar](https://support.google.com/chrome/answer/188842?hl=en), and [Firefox already supports bookmark keywords](https://support.mozilla.org/en-US/kb/bookmarks-firefox). If those features already fit your workflow, QuickRoute may add little.
 
-QuickRoute's distinction is combining named commands, route toggles, per-route tab preferences and JSON backups in one focused interface. It is a convenience tool for repeated navigation, not a claim that bookmarks cannot do keyboard navigation or that an extension is always faster.
+QuickRoute's distinction is combining named commands, route toggles, per-route tab preferences, bulk creation, one-keyword tab groups and JSON backups in one focused interface. It is a convenience tool for repeated navigation, not a claim that bookmarks cannot do keyboard navigation or that an extension is always faster.
 
 > **Remember:** `qr` + Space or Tab is required. A bare `@work` in the normal address bar does not activate QuickRoute.
+
+## Install from a browser store
+
+- [Install for Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/quickroute/hnljohoodkllgkeedkoeonmjkjdcdjga)
+- [Install for Firefox](https://addons.mozilla.org/en-US/firefox/addon/quickroute/)
+
+Open the appropriate link in that browser and follow its installation prompts. Firefox requires desktop version 142 or later. Store versions can differ while updates are under review; check the version shown on each listing. This repository contains the 1.1.0 source and production builds.
+
+Store-installed copies normally receive browser-managed updates. Version 1.1.0 adds tab and tab-group permissions, so the browser may ask you to review and approve the update. Existing shortcuts and version 1 backups remain compatible. Do not uninstall to update: removing an extension removes its local data. Export a backup before changing installations.
+
+For Chrome or a local Chromium build, follow the unpacked instructions below. Unpacked copies must be updated manually.
 
 ## Install without developer tools
 
@@ -108,7 +123,7 @@ QuickRoute-main/
 
 Click Chrome’s **Extensions** puzzle-piece button next to the address bar, find **QuickRoute**, then click its pin icon. Click the QuickRoute icon to manage your shortcuts.
 
-This is a manual, unpacked installation. There is currently no Chrome Web Store listing or automatic update mechanism.
+This is a manual, unpacked installation. Updates to this copy require replacing its build files and clicking Reload. Keep a store-installed copy disabled while testing another copy so they do not compete for the qr keyword.
 
 ## Create and use your first shortcut
 
@@ -153,6 +168,12 @@ Matching ignores leading/trailing whitespace and is case-insensitive by default.
 
 ## Features
 
+- Reuse an already-open exact destination, preferring the current window, with per-shortcut control.
+- Create shortcuts from selected open tabs in bulk, with suggested editable keywords.
+- Open destinations pinned or in named browser groups.
+- Save a collection of pages under one keyword that opens the entire group.
+- Add an existing shortcut to a saved group while preserving its independent keyword.
+
 - Create, edit and delete shortcuts, with deletion confirmation.
 - Search routes by name, keyword or destination URL.
 - Enable or disable individual routes without deleting them.
@@ -164,6 +185,30 @@ Matching ignores leading/trailing whitespace and is case-insensitive by default.
 - Export/import a local JSON backup with explicit duplicate handling.
 - Choose light, dark or system appearance.
 - Apply saved changes immediately without manually reloading the extension.
+
+## Tabs and group shortcuts
+
+### Reuse, pinning and named browser groups
+
+Edit a shortcut and expand **Tab behavior**. **Switch to an already-open destination** is on by default, including for older routes without an explicit reuse preference. Exact normalized URLs are compared: query strings, fragments and non-root trailing slashes remain meaningful. Individual shortcuts can switch across windows in the same private/container context, preferring the current window.
+
+**Open as a pinned tab** creates a pinned tab or pins an existing match. Turning it off does not automatically unpin a reused tab. Pinned tabs cannot belong to groups.
+
+Use **Add to a group** to fetch a dropdown of saved QuickRoute groups and named browser groups in the current window. Select a group, click **Add**, then **Save shortcut**. A saved QuickRoute group also receives the shortcut's URL under its shared keyword; the independent keyword is retained. A live browser-group choice sets where the individual route opens. Add stages the choice; cancelling the editor does not save it. Refresh groups rescans live groups. You can also enter a new browser-group name directly.
+
+Group names match exactly within the destination window; missing groups are created. Group selection and pinning open a separate tab when no destination match exists, preserving an unrelated active page.
+
+### Bulk creation from open tabs
+
+Click **Add open tabs** in the popup or settings. Browser-highlighted tabs are preselected. Tick more pages or use **Select all**, then review/edit the suggested names and unique keywords. **Add N shortcuts** creates individual routes together. Original tabs remain open. Unsupported pages and duplicate open URLs are skipped; already-saved individual pages are marked and skipped for individual creation, but remain available for group creation. Invalid or conflicting entries do not partially save.
+
+### One keyword for a whole collection
+
+In **Add open tabs**, select pages and click **Make a group**. Enter a group name, such as Work, and a keyword, such as @work, then **Save group shortcut**. Run **qr → Space or Tab → work → Enter** to open the saved collection together.
+
+A collection stays in the originating window: matching local pages are reused, missing pages open in the background, then the first saved page is focused. Matching pages in other windows remain there; local copies are opened so the collection stays together. Explicit background activation does not steal focus. Existing unrelated pages in a same-named group are kept.
+
+Edit the saved group to rename it, change the keyword, edit its URLs (one per line), disable it, or change reuse behavior. Group URLs are snapshots: editing or deleting an individual shortcut does not silently modify a previously saved collection. Add its new URL explicitly or edit the collection to remove old pages. JSON backups include all collections and preferences.
 
 ## Settings and backups
 
@@ -243,7 +288,7 @@ nvm install
 nvm use
 
 npm ci
-npm run build
+npm run build:all
 ```
 
 Then open `chrome://extensions`, enable Developer mode, click Load unpacked and choose the cloned project’s **`dist`** folder.
@@ -257,11 +302,13 @@ Then open `chrome://extensions`, enable Developer mode, click Load unpacked and 
 | `npm run typecheck` | Check strict TypeScript types. |
 | `npm test` | Run the Vitest unit suite. |
 | `npm run build` | Run type checking and generate a production build. |
+| `npm run build:firefox` | Build Firefox into `dist-firefox/` with its production Gecko ID and module background event page. |
+| `npm run build:all` | Type-check and build both Chromium and Firefox. |
 | `npm run preview` | Start Vite’s UI development server. Functional Chrome API behavior still requires loading the extension in Chrome. |
 
 Reload the unpacked extension after source/build changes. No reload is needed after saving shortcut or preference changes.
 
-The repository tracks `dist` so non-developers can install directly from a ZIP. After changing source, rebuild and commit the updated `dist` alongside the source changes.
+The repository tracks `dist` and `dist-firefox` so non-developers can install directly from a ZIP. After changing source, rebuild and commit both updated build directories alongside the source changes.
 
 ## Project structure
 
@@ -296,8 +343,18 @@ QuickRoute stores shortcuts and settings in `chrome.storage.local` on your compu
 | --- | --- |
 | `storage` | Persist local shortcuts and settings. |
 | `activeTab` | Read the current page’s title and URL after you invoke the extension, for Save current page. |
+| `tabs` | Read open tab titles/URLs for exact destination reuse and user-selected bulk creation. |
+| `tabGroups` | List and manage the named groups chosen by the user. |
 | `omnibox.keyword: "qr"` | Activate QuickRoute’s address-bar commands. This is a manifest declaration, not a host permission. |
 
-No host permissions, browsing-history permission, cookies access, telemetry, analytics, external favicon requests, content scripts or remote executable code. The extension uses Chrome’s Tabs API for navigation without requesting the broad `tabs` permission. Local monogram icons avoid contacting a favicon service.
+The 1.1.0 build also requests `tabs` to inspect open tab titles/URLs for exact reuse and user-invoked bulk creation, and `tabGroups` to manage named groups. It does not call the browsing-history API. No host permissions, cookies access, telemetry, analytics, external favicon requests, content scripts or remote executable code. The extension uses Chrome’s Tabs API for navigation with the permissions described above. Local monogram icons avoid contacting a favicon service.
 
 QuickRoute does not change your search provider or new tab page, observe normal searches, or intercept search requests. Opening a saved route naturally contacts the destination website.
+
+## Firefox development and verification
+
+The ready-to-load Firefox build is in `dist-firefox/`. For temporary local testing, disable the store copy first, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select `dist-firefox/manifest.json`. Temporary installs are removed on browser restart. This unsigned development build uses the production Gecko ID; do not use regular Install Add-on From File for the unsigned ZIP. Export backups before switching between store and development copies.
+
+The Chromium manifest keeps its service worker and minimum Chrome 116. The Firefox build uses the browser namespace, a module background event page, production ID `quickroute@shivansh00011`, and Firefox 142+. Neither build includes host permissions or remote executable code. New Firefox tabs use the browser's normal default container; per-shortcut container selection is not included.
+
+Strict TypeScript checking, **126 automated tests**, and both production builds passed for this update. Browser APIs are mocked in tests, including background routing and group operations; React/jsdom tests exercise the editors and bulk flow. These checks do not replace installed-browser testing. See [the verification report](docs/VERIFICATION.md), [browser checklist](docs/BROWSER-TESTING.md), [build instructions](BUILD-INSTRUCTIONS.txt), [release notes](CHANGELOG.txt), and [privacy policy](PRIVACY.txt).

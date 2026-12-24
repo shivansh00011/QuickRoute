@@ -9,10 +9,20 @@ export function validateUrl(value:string):string {
  return u.href;
 }
 export function validateShortcut(s:Shortcut,existing:Shortcut[],caseSensitive=false):Shortcut {
+ for(const key of ['reuseExistingTab','pinned'] as const) if(s[key]!==undefined&&typeof s[key]!=='boolean') throw new Error('Invalid tab preference.');
+ if(s.groupName!==undefined&&(typeof s.groupName!=='string'||s.groupName.trim().length>80)) throw new Error('Group names must be 80 characters or fewer.');
+ if(s.pinned&&s.groupName?.trim()) throw new Error('Pinned tabs cannot belong to a tab group. Choose one.');
+ let urls:string[]|undefined;
+ if(s.urls!==undefined){
+  if(!Array.isArray(s.urls)||!s.urls.length||s.urls.some(u=>typeof u!=='string'))throw new Error('A group shortcut needs at least one valid URL.');
+  urls=[...new Set(s.urls.map(validateUrl))];
+  if(!s.groupName?.trim())throw new Error('Give this tab group a name.');
+  if(validateUrl(s.url)!==urls[0])throw new Error('The group destination must match its first page.');
+ }
  const keyword=validateKeyword(s.keyword),name=s.name.trim();
  if(!name) throw new Error('Give your shortcut a name.');
  if(existing.some(x=>x.id!==s.id&&normalize(x.keyword,caseSensitive)===normalize(keyword,caseSensitive))) throw new Error('That keyword already exists.');
- return {...s,keyword,name,url:validateUrl(s.url)};
+ return {...s,keyword,name,url:validateUrl(s.url),...(urls?{urls}:{}),...(s.groupName!==undefined?{groupName:s.groupName.trim()}:{})};
 }
 const object=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
 export function parseState(value:unknown):State {

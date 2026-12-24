@@ -35,7 +35,7 @@ describe('validation and import',()=>{
 });
 describe('storage and navigation',()=>{
  let data:Record<string,unknown>;
- beforeEach(()=>{data={};vi.stubGlobal('chrome',{storage:{local:{get:vi.fn(async()=>data),set:vi.fn(async(v)=>{data={...data,...v};})},onChanged:{addListener:vi.fn(),removeListener:vi.fn()}},tabs:{query:vi.fn(async()=>[{id:7}]),update:vi.fn(async()=>({})),create:vi.fn(async()=>({}))}});});
+ beforeEach(()=>{data={};vi.stubGlobal('chrome',{storage:{local:{get:vi.fn(async()=>data),set:vi.fn(async(v)=>{data={...data,...v};})},onChanged:{addListener:vi.fn(),removeListener:vi.fn()}},tabs:{query:vi.fn(async()=>[{id:7}]),get:vi.fn(async(id)=>({id})),update:vi.fn(async()=>({})),create:vi.fn(async()=>({}))}});});
  it('supplies defaults without data',async()=>expect(await load()).toEqual(emptyState()));
  it('persists and reloads state',async()=>{await save(state());expect(await load()).toEqual(state());});
  it('surfaces storage failure',async()=>{vi.mocked(chrome.storage.local.set).mockRejectedValueOnce(new Error('Quota'));await expect(save(state())).rejects.toThrow('Quota');});
@@ -47,6 +47,6 @@ describe('storage and navigation',()=>{
  it('updates the originating tab once',async()=>{await navigate(shortcut(),'currentTab',8);expect(chrome.tabs.update).toHaveBeenCalledExactlyOnceWith(8,{url:shortcut().url});expect(chrome.tabs.create).not.toHaveBeenCalled();});
  it('creates a background tab once',async()=>{await navigate(shortcut(),'newBackgroundTab');expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({url:shortcut().url,active:false});expect(chrome.tabs.update).not.toHaveBeenCalled();});
  it('rejects unsafe destination even at navigation boundary',async()=>{await expect(navigate(shortcut({url:'javascript:1'}),'currentTab')).rejects.toThrow();expect(chrome.tabs.update).not.toHaveBeenCalled();});
- it('handles missing tabs',async()=>{(chrome.tabs.query as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce([]);await expect(navigate(shortcut(),'currentTab')).rejects.toThrow('No active tab');});
+ it('handles missing tabs',async()=>{(chrome.tabs.query as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([]);await expect(navigate(shortcut(),'currentTab')).rejects.toThrow('No active tab');});
  it('surfaces a closed originating tab',async()=>{vi.mocked(chrome.tabs.update).mockRejectedValueOnce(new Error('Tab closed'));await expect(navigate(shortcut(),'currentTab',9)).rejects.toThrow('Tab closed');});
 });
